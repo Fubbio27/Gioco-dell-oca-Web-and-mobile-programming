@@ -1,0 +1,31 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding"> <!-- contenitore della pagina-->
+  <form (submit)="login()"> <!-- ce un evento angular,
+    quando premo invio o il bottore viene eseguito il login-->
+    <ion-item> <!-- contenitore per input con stile uniforme-->
+      <ion-label position="floating">Username</ion-label> <!--il valore username
+      fluttua sopra il campo quando l utente digita-->
+      <ion-input type="text" [(ngModel)]="username" name="username" required></ion-input> <!-- il testo
+      viene inserito nel campo username del ts, name indica il nome del form ed è obbligatorio
+      per la validazione html (required)-->
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Password</ion-label>
+      <ion-input type="password" [(ngModel)]="password" name="password" required></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">Login</ion-button>
+    <!-- il type indica che invia il form e attiva l evento angular submit loigin-->
+
+    <ion-text color="danger" *ngIf="errorMsg">
+      <p class="ion-padding">{{ errorMsg }}</p>
+    </ion-text>
+  </form>
+</ion-content>

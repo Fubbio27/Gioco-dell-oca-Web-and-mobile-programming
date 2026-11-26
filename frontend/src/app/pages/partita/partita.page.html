@@ -1,0 +1,109 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-title>Partita</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Stato partita -->
+  <ion-card *ngIf="game">
+    <ion-card-header>
+      <ion-card-title>
+        Status: {{ game.status | uppercase }}
+      </ion-card-title>
+      <ion-card-subtitle>
+        <ng-container *ngIf="game.status === 'finished'; else turnoTemplate">
+           Partita conclusa
+        </ng-container>
+        <ng-template #turnoTemplate>
+           Turno di: {{ displayName(game.current_turn) }}
+        </ng-template>
+      </ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
+
+  <!-- Messaggio di fine partita -->
+  <ion-card *ngIf="esitoFinale">
+    <ion-card-content class="ion-text-center">
+      <h2>{{ esitoFinale }}</h2>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Griglia di gioco -->
+  <ion-grid class="board">
+    <ion-row class="cell-row" *ngFor="let idx of boardIndices">
+      <ion-col
+        size="12"
+        class="cell"
+        [class.special]="specialCells[idx]"
+        [class.skip]="specialCells[idx]?.type === 'skip'"
+        [class.back]="specialCells[idx]?.type === 'back'"
+        [class.forward]="specialCells[idx]?.type === 'forward'"
+        [class.victory]="idx === boardIndices.length - 1"
+        [class.start]="idx === 0"
+        [class.current-turn]="isCurrentTurn(idx)"
+      >
+        <ion-text class="number">
+          {{ idx === 0 ? 'Inizio' : idx }}
+        </ion-text>
+
+        <ion-text color="warning" class="special-text" *ngIf="specialCells[idx]">
+          <ng-container [ngSwitch]="specialCells[idx].type">
+            <span *ngSwitchCase="'skip'">Salta il turno!</span>
+            <span *ngSwitchCase="'back'">Indietro di {{ specialCells[idx].value }} caselle</span>
+            <span *ngSwitchCase="'forward'">Avanti di {{ specialCells[idx].value }} caselle</span>
+          </ng-container>
+        </ion-text>
+
+        <!-- Pedine colorate e sfalsate -->
+        <ng-container *ngFor="let uid of playersByPos[idx]; let i = index">
+          <div
+            class="pedina"
+            [ngStyle]="{
+              'background-color': getPlayerColor(uid),
+              'left': (i * 10 + 14) + 'px'
+            }"
+            [title]="displayName(uid)"
+          ></div>
+        </ng-container>
+
+        <ion-text color="success" class="victory-text" *ngIf="idx === boardIndices.length - 1">
+           Vittoria!
+        </ion-text>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Lancio dadi -->
+  <ion-button
+    expand="block"
+    size="large"
+    [disabled]="loading || disableRoll || game?.current_turn !== auth.getUserId() || game?.status === 'finished'"
+    [class.disabled]="disableRoll || game?.current_turn !== auth.getUserId() || game?.status === 'finished'"
+    (click)="rollDice()"
+  >
+    {{ getCurrentPlayer()?.skip_turn ? ' Salta il turno' : ' Lancia dado' }}
+  </ion-button>
+
+  <!-- Risultato ultimo tiro -->
+  <ion-card *ngIf="lastDice !== undefined">
+    <ion-card-content>
+      <p>Tiro: <strong>{{ lastDice }}</strong></p>
+      <p>Precedente posizione: <strong>{{ previousPosition === 0 ? 'Inizio' : previousPosition }}</strong></p>
+      <p>Nuova posizione: <strong>{{ lastPosition === 0 ? 'Inizio' : lastPosition }}</strong></p>
+      <p>Ti sei spostato di <strong>{{ movementDelta }}</strong> caselle</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="backMessage">
+    <ion-card-content color="warning">
+      <p style="color: #b70b0b;"><strong>{{ backMessage }}</strong></p>
+    </ion-card-content>
+  </ion-card>
+<ion-card *ngIf="forwardMessage">
+    <ion-card-content>
+      <p style="color: #109954;"><strong>{{ forwardMessage }}</strong></p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

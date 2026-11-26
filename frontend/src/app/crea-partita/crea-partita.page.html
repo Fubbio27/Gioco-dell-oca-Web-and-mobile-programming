@@ -1,0 +1,107 @@
+<ion-header>  <!-- mostra una barra in alto con il titilo crea partita-->
+  <ion-toolbar>
+    <ion-title>Crea Partita</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding"> <!--il contenuto visibile della 
+  pagina è racchiuso in questo blocco-->
+
+  <!-- Switch vs CPU -->
+  <ion-item>
+    <ion-label>Contro CPU?</ion-label> <!--scelgo se giocare
+    contro la cpu, il valore è salavto in vscpu tramite il 
+    two way binding con ngModel-->
+    <ion-toggle [(ngModel)]="vsCPU"></ion-toggle> <!--toggle è un interruttore on off
+    a seconda della scdelta il valore cambia nel .ts -->
+  </ion-item>
+
+  <!-- Solo se NON vsCPU: selezione numero giocatori -->
+  <ion-item> <!--struttura orizzontale standard per etichette o input-->
+    <ion-label>Numero massimo di giocatori</ion-label>
+    <ion-select [(ngModel)]="maxPlayers" [disabled]="vsCPU"> <!-- menu a discesa
+      scelgo il numero di giocatori , opzione disabilitata se vscpu è true-->
+      <ion-select-option *ngFor="let n of [2,3,4]">{{ n }}</ion-select-option><!-- crea
+      dinamicamente 3 opzioni per scegliere i giocatori-->
+    </ion-select>
+  </ion-item>
+
+  <!-- Caselle totali -->
+  <ion-item>
+    <ion-label  position="floating">Numero caselle (15–80)</ion-label> <!-- con 
+    floating l etichetta si sposta in alto appena scrivi-->
+    <ion-input type="number"  [(ngModel)]="maxCells"></ion-input> <!--campo per
+    inseirire un numero-->
+  </ion-item>
+
+ <!-- Selezione modalità celle speciali -->
+<ion-item>
+  <ion-label>Modalità caselle speciali</ion-label>
+  <ion-select [(ngModel)]="specialCellsMode" interface="popover" (ionChange)="CambioModalita()"><!-- ng model
+    salva la modalita scelta, ion change chiama il metodo ogni bolta che si cambia modalità-->
+    <ion-select-option value="auto">Automatiche</ion-select-option>
+    <ion-select-option value="manual">Manuali</ion-select-option>
+  </ion-select>
+</ion-item>
+
+<!-- Se AUTOMATICHE mostra input per scegliere quante -->
+<ion-item *ngIf="specialCellsMode === 'auto'"> <!--appare solo se la modalita è auto-->
+  <ion-label position="floating">Numero caselle speciali</ion-label>
+  <ion-input type="number" [(ngModel)]="numSpecialCells" min="1" [max]="maxCells - 2"></ion-input>
+</ion-item><!-- per lasciare spazio a inizio e fine delle caselle-->
+
+  <!-- Input manuale solo se 'manual' -->
+<ion-item *ngIf="specialCellsMode === 'manual'">
+  <ion-label position="stacked">Aggiungi casella speciale</ion-label>
+  <ion-input type="number" [(ngModel)]="newSpecialCell.posizione"  placeholder="Posizione"></ion-input><!--proprieta posizione 
+  di special cell-->
+  <ion-select [(ngModel)]="newSpecialCell.tipo" placeholder="Tipo">
+    <ion-select-option value="back">Torna indietro</ion-select-option>
+    <ion-select-option value="skip">Salta il turno</ion-select-option>
+     <ion-select-option value="forward">Vai avanti</ion-select-option>
+  </ion-select>
+  <ion-input
+    *ngIf="newSpecialCell.tipo === 'back'"
+    type="number"
+    min="1"
+    [(ngModel)]="newSpecialCell.valore"
+    placeholder="Caselle indietro da 1 a 3"
+  ></ion-input>  <!-- se ho scelto una nuova casella back o forward mi fa sceglere di quante
+  caselle andro avanti o indietro-->
+  <ion-input 
+  *ngIf="newSpecialCell.tipo === 'forward'"
+  type="number"  
+  min="1"
+  [(ngModel)]="newSpecialCell.valore"
+  placeholder="Caselle da avanzare (1-3)"
+></ion-input> <!-- accetta solo numeri e minimo 1. placeholder
+è un testo grigio che appare prima che lutente scriva-->
+  
+  <ion-button size="small" (click)="aggiungiSpecialCell()">Aggiungi</ion-button>
+</ion-item>
+
+<!-- Elenco celle aggiunte -->
+<ion-list *ngIf="manualSpecialCells.length > 0">
+  <ion-item *ngFor="let c of manualSpecialCells"> <!--fa ub ciclo for
+    per ogni array manualspecialcell, per ogni elemento c viene creato
+    un ion item, cioè una riga della lista, c rappresenta una casella aggiunta manualmente
+    , scrive casella e poi la sua posizione, in base al tipo
+    scrive back di oppure avanti di oppure skip-->
+    Casella {{ c.posizione }} → 
+  {{ c.tipo === 'back' ? 'Back di ' + c.valore 
+     : c.tipo === 'forward' ? 'Avanti di ' + c.valore 
+     : 'Skip turno' }}
+    <ion-button fill="clear" color="danger" slot="end" (click)="rimuoviSpecialCell(c)">❌</ion-button>
+  </ion-item>
+</ion-list>
+
+
+  <ion-button expand="block" (click)="creaPartita()">
+    Crea
+  </ion-button>
+
+ 
+  <p style="color:green" *ngIf="message">{{ message }}</p>
+  <p style="color:red" *ngIf="error">{{ error }}</p>
+
+</ion-content>

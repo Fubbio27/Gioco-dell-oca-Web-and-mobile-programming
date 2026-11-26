@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registrati</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="register()">
+    <ion-item>
+      <ion-label position="floating">Username</ion-label>
+      <ion-input [(ngModel)]="username" name="username" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Password</ion-label>
+      <ion-input [(ngModel)]="password" name="password" type="password" required></ion-input>
+    </ion-item>
+
+    <p *ngIf="errorMsg" style="color: red;">{{ errorMsg }}</p>
+    <p *ngIf="successMsg" style="color: green;">{{ successMsg }}</p>
+
+    <ion-button expand="block" type="submit" [disabled]="!username || !password">
+      Registrati
+    </ion-button>  <!-- IL pulsante viene disabilitato se  almeno
+    uno dei 2 campi è vuoto o null-->
+  </form>
+</ion-content>

@@ -1,0 +1,60 @@
+.custom-toolbar {
+  --background: rgba(30, 30, 30, 0.8);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0 1rem;
+}
+
+.app-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f9c74f;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+
+  &:after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #f9c74f;
+    transition: width 0.3s ease, left 0.3s ease;
+  }
+}
+
+.btn-separator {
+  --padding-start: 0.6rem;
+  --padding-end:   0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  margin-left: 0.4rem;
+  position: relative;
+  transition: background 0.3s ease, transform 0.2s ease;
+
+  /* Separatore verticale a sinistra */
+  &::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 20%;
+    bottom: 20%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+}
+
+/* Rimuove il separatore dal primo bottone */
+ion-buttons .btn-separator:first-of-type::before {
+  display: none;
+}

@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+.DS_Store
+.venv/
+venv/
+dist/
+build/
+www/
+.angular/
+.ionic/
+gdo/
+immagine_finale.tar

@@ -1,0 +1,115 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 4px;
+  margin-bottom: 1rem;
+  position: relative;
+}
+.pedina {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 20px rgba(0,0,0,1);
+  /* posizionamento assoluto nel centro */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  transition: transform 400ms ease-in-out;
+  }
+
+.cell {
+  position: relative;
+  background: linear-gradient(180deg, #74031c, #b45f75);
+  border: 2px solid #222;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  box-shadow: 1px 1px 5px rgba(255, 0, 0, 0.4);
+  padding-top: 2px;
+  font-size: 0.75rem;
+  padding: 4px;
+}
+ion-button.disabled {
+  --background: #666666;
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+
+.cell.victory {
+  background-image: radial-gradient(circle, #0e7e1d, #35a16f, #1c6337);
+}
+
+.cell.start {
+  background-image: linear-gradient(to bottom, #de6969, #6e1e1e, #bc6767);
+}
+
+.cell.current-turn {
+  box-shadow: 0 0 8px #ffeb3b;
+}
+
+.cell.skip {
+   border: 2px solid #222;
+  background-image: linear-gradient(to left, #665806, #d1920a,);
+}
+
+.cell.back {
+   border: 2px solid #222;
+  background-image: linear-gradient(to left, #176e89, #3aaec2,);
+}
+
+.cell.cell.forward {
+   border: 2px solid #222;
+  background-image: linear-gradient(to left, #6d0c44, #ff0364,);
+}
+
+
+.cell .number {
+  color: #fff;
+  text-shadow:
+     1px  1px 0 #000,  
+    -1px  1px 0 #000,
+     1px -1px 0 #000,
+    -1px -1px 0 #000;
+}
+
+
+.cell .special-text {
+  position: absolute;
+  top: 2.5em;   
+  font-size: 0.95em;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.1em;
+  max-width: 100%;
+  z-index: 1;
+  font-weight: bold;
+  color: #fff;
+  text-shadow:
+     1px  1px 0 #000,  
+    -1px  1px 0 #000,
+     1px -1px 0 #000,
+    -1px -1px 0 #000;
+}
+
+.victory-text {
+  position: absolute;
+  top: 2.5em;   
+  font-size: 1em;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.1em;
+  max-width: 100%;
+  z-index: 1;
+  color: #c0eec5;
+  text-shadow:
+     1px  1px 0 #000,  
+    -1px  1px 0 #000,
+     1px -1px 0 #000,
+    -1px -1px 0 #000;
+}

@@ -1,0 +1,38 @@
+<ion-header> <!-- componente che rappresenta l'intestazione della pagina
+  -->
+  <ion-toolbar class="custom-toolbar"> <!--barra strumetni
+    che si trova allinterno dell header, contenitore di titolo
+    e pulsanti,-->
+    <ion-title class="app-title"  (click)="goHome()">
+      <!-- class indica una classe css per personalizzare stile e colori
+       quando clicco esegue il metodo goHome-->
+      Gioco dell’Oca
+    </ion-title>
+
+    <ion-buttons slot="end"> <!--posiziona i pulsanti a destra della barra-->
+      <ion-button class="btn-separator" *ngIf="!isAuthenticated()" routerLink="/login" fill="clear">
+        Login <!-- viene mostrato tramite la condizione di visibilita dei ngif
+        in questo caso viene mostrato solo se il metodo restituisce false, e usano routerlink per
+        navigare verso altre pagine senza ricaricare la pagina, angular aggiorna la visualizzazione
+        dei pulsanti in tempo reale-->
+      </ion-button>
+      <ion-button class="btn-separator" *ngIf="!isAuthenticated()" routerLink="/register" fill="clear">
+        Registrati
+      </ion-button>
+
+      <ion-button class="btn-separator" *ngIf="isAuthenticated() && ongoingGameId" (click)="goToGame()" fill="clear">
+        Torna in partita
+      </ion-button>
+
+      <ion-button class="btn-separator" *ngIf="isAuthenticated()" routerLink="/lista-partite" fill="clear">
+        Lista partite disponibili
+      </ion-button>
+      <ion-button class="btn-separator" *ngIf="isAuthenticated()" routerLink="/crea-partita" fill="clear">
+        Crea partita
+      </ion-button>
+      <ion-button *ngIf="isAuthenticated()" (click)="logout()" fill="clear" color="danger">
+        Logout
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Partite Disponibili</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="refresh-container">
+    <ion-button  
+        fill="outline" 
+        shape="round" 
+        class="refresh-button" 
+        (click)="loadGames()">
+       Ricarica partite
+    </ion-button>
+  </div>
+  <ion-list *ngIf="availableGames.length > 0"> <!-- ion list è un 
+    contenutore per elenchi di elementi-->
+    <ion-card *ngFor="let partita of availableGames"> <!-- itera 
+      su ogni partita e crea una scheda ion card (  una scheda 
+      visiva con dettagli )per ogni partita-->
+      <ion-card-header>
+        <ion-card-title>
+          <strong>Creatore:</strong> {{ partita.creator }}
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content> <!-- strong fa vedere in grassetto-->
+        <p><strong>Giocatori:</strong> {{ partita.current_players }}/{{ partita.max_players }}</p>
+        <p><strong>Stato:</strong> {{ partita.status | uppercase }}</p> <!--uppercase lo mostra in maiuscolo -->
+       <ion-button expand="block" color="primary" (click)="unisciti(partita.game_id, partita.max_players)">Unisciti</ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <ion-text color="medium" *ngIf="availableGames.length === 0 && !error">
+    <p class="ion-text-center">Nessuna partita disponibile al momento.</p>
+  </ion-text>
+
+  <ion-text color="primary" *ngIf="info">  <!-- mostra un messaggio contenuto nella 
+    variabile info-->
+    <p class="ion-text-center">{{ info }}</p>
+  </ion-text>
+
+  <ion-text color="danger" *ngIf="error">
+    <p class="ion-text-center">{{ error }}</p>
+  </ion-text>
+</ion-content>

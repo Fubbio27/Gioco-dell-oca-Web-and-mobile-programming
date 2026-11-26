@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Lobby: {{ gameId }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Stato Lobby</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Stato:</strong> {{ status | uppercase }}</p>
+      <p><strong>Giocatori:</strong> {{ currentPlayers }} / {{ maxPlayers }}</p>
+      <ion-spinner *ngIf="status==='waiting'" name="crescent"></ion-spinner> <!-- mostra animazione caricamente
+      solo se status è waiting-->
+      <p *ngIf="status==='waiting'">In attesa che la lobby si riempia…</p>
+      <div *ngIf="countdown !== null" class="countdown">
+        <p>Partenza in {{ countdown }}…</p> <!-- mostra questo messaggio solo se countdown! null-->
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

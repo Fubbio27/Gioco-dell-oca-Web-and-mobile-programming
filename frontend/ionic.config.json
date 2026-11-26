@@ -1,0 +1,7 @@
+{
+  "name": "gioco-oca",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
